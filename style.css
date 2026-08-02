@@ -1,0 +1,548 @@
+/* ==========================================================================
+   CIS-DF Additional Questions — Stylesheet
+   Mobile-first. No frameworks. No gradients.
+   ========================================================================== */
+
+:root{
+  --bg: #0B1120;
+  --card: #111827;
+  --primary: #60A5FA;
+  --primary-dark: #3B82F6;
+  --text: #F9FAFB;
+  --text-muted: #9CA3AF;
+  --border: #1F2937;
+  --success: #34D399;
+  --success-bg: rgba(52, 211, 153, 0.16);
+  --error: #F87171;
+  --error-bg: rgba(248, 113, 113, 0.16);
+  --radius: 14px;
+  --radius-sm: 10px;
+  --shadow: 0 1px 2px rgba(0,0,0,0.25), 0 1px 3px rgba(0,0,0,0.35);
+  --shadow-lift: 0 12px 24px rgba(0,0,0,0.35);
+}
+
+*{ box-sizing: border-box; }
+
+html, body{
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  color-scheme: dark;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body{
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+h1, h2, h3, p{ margin: 0; }
+
+button{
+  font-family: inherit;
+}
+
+/* ==========================================================================
+   Screens
+   ========================================================================== */
+
+.screen{
+  display: none;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.screen.active{
+  display: flex;
+  flex-direction: column;
+}
+
+.fade-in{
+  animation: fadeIn 0.35s ease;
+}
+
+@keyframes fadeIn{
+  from{ opacity: 0; transform: translateY(6px); }
+  to{ opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+
+.btn{
+  min-height: 56px;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0 24px;
+  transition: transform 0.08s ease, background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.btn:active{
+  transform: scale(0.98);
+}
+
+.btn-primary{
+  background: var(--primary);
+  color: #FFFFFF;
+}
+
+.btn-primary:hover{
+  background: var(--primary-dark);
+}
+
+.btn-secondary{
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.btn-large{
+  width: 100%;
+  font-size: 17px;
+}
+
+.btn:disabled{
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-text{
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 8px 4px;
+  min-height: 44px;
+}
+
+.hidden{
+  display: none !important;
+}
+
+/* ==========================================================================
+   Home Screen
+   ========================================================================== */
+
+#home-screen.active{
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.home-content{
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+}
+
+.app-title{
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.3;
+}
+
+.app-subtitle{
+  margin-top: 12px;
+  font-size: 15px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.stat-card{
+  margin: 32px 0;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 28px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.stat-number{
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.stat-label{
+  font-size: 14px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   Quiz Screen
+   ========================================================================== */
+
+.quiz-header{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: var(--bg);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.progress-label{
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.progress-bar{
+  height: 4px;
+  background: var(--border);
+  margin: 0 16px 8px;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-fill{
+  height: 100%;
+  background: var(--primary);
+  width: 0%;
+  transition: width 0.3s ease;
+}
+
+.quiz-body{
+  flex: 1;
+  padding: 8px 16px 24px;
+  max-width: 900px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.question-text{
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--text);
+  margin-bottom: 20px;
+}
+
+.dnd-area{
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.column-label{
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.items-pool{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-height: 64px;
+  padding: 12px;
+  background: var(--bg);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+}
+
+.targets-list{
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.target-zone{
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px;
+  box-shadow: var(--shadow);
+}
+
+.target-label{
+  font-size: 14px;
+  color: var(--text);
+  line-height: 1.4;
+  margin-bottom: 10px;
+}
+
+.target-slot{
+  min-height: 56px;
+  border: 2px dashed var(--border);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.target-slot:empty::before{
+  content: "Drop here";
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.target-slot:focus-visible{
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.target-slot.drag-over{
+  background: rgba(96, 165, 250, 0.16);
+  border-color: var(--primary);
+}
+
+/* Item cards ------------------------------------------------------------- */
+
+.item-card{
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--text);
+  cursor: grab;
+  box-shadow: var(--shadow);
+  min-height: 48px;
+  min-width: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: box-shadow 0.15s ease, transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.item-card:focus-visible{
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.item-card:active{
+  cursor: grabbing;
+}
+
+.item-card.selected{
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(37,99,235,0.25);
+}
+
+.item-card.dragging{
+  box-shadow: var(--shadow-lift);
+  transform: scale(1.03);
+  cursor: grabbing;
+  z-index: 1000;
+}
+
+.target-slot .item-card{
+  width: 100%;
+}
+
+.item-card.card-correct{
+  border-color: var(--success);
+  background: var(--success-bg);
+}
+
+.item-card.card-incorrect{
+  border-color: var(--error);
+  background: var(--error-bg);
+}
+
+.target-zone.zone-correct .target-slot{
+  border-color: var(--success);
+  border-style: solid;
+}
+
+.target-zone.zone-incorrect .target-slot{
+  border-color: var(--error);
+  border-style: solid;
+}
+
+.locked .item-card{
+  cursor: default;
+}
+
+/* Explanation ------------------------------------------------------------ */
+
+.explanation-card{
+  margin-top: 20px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 18px;
+  animation: fadeIn 0.3s ease;
+}
+
+.explanation-title{
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+
+.explanation-text{
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+/* Footer ------------------------------------------------------------------ */
+
+.quiz-footer{
+  padding: 12px 16px calc(16px + env(safe-area-inset-bottom));
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  position: sticky;
+  bottom: 0;
+  max-width: 900px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.nav-buttons{
+  display: flex;
+  gap: 12px;
+}
+
+.nav-buttons .btn{
+  flex: 1;
+}
+
+/* ==========================================================================
+   Results Screen
+   ========================================================================== */
+
+#results-screen.active{
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.results-content{
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+}
+
+.results-title{
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.results-stats{
+  display: flex;
+  gap: 12px;
+  margin: 28px 0 20px;
+}
+
+.result-stat{
+  flex: 1;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.result-number{
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.correct-stat .result-number{ color: var(--success); }
+.incorrect-stat .result-number{ color: var(--error); }
+
+.result-label{
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.percentage-display{
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px;
+  margin-bottom: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+#percentage-number{
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.percentage-caption{
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   Responsive — tablet / desktop
+   ========================================================================== */
+
+@media (min-width: 700px){
+  .dnd-area{
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .items-column,
+  .targets-column{
+    flex: 1;
+    min-width: 0;
+  }
+
+  .quiz-body{
+    padding-top: 16px;
+  }
+
+  .question-text{
+    font-size: 21px;
+  }
+
+  .quiz-header,
+  .quiz-footer,
+  .quiz-body{
+    max-width: 900px;
+  }
+}
+
+@media (min-width: 700px){
+  .home-content,
+  .results-content{
+    max-width: 460px;
+  }
+}

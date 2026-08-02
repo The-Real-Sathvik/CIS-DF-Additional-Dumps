@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+<title>CIS-DF Additional Questions</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ============ HOME SCREEN ============ -->
+  <section id="home-screen" class="screen active">
+    <div class="home-content fade-in">
+      <h1 class="app-title">CIS-DF Additional Questions</h1>
+      <p class="app-subtitle">Practice the Drag &amp; Drop questions for the CIS Discovery Fundamentals Certification.</p>
+
+      <div class="stat-card">
+        <span class="stat-number" id="total-questions">0</span>
+        <span class="stat-label">Total Questions</span>
+      </div>
+
+      <button id="start-btn" class="btn btn-primary btn-large">Start Practice</button>
+    </div>
+  </section>
+
+  <!-- ============ QUIZ SCREEN ============ -->
+  <section id="quiz-screen" class="screen">
+    <header class="quiz-header">
+      <button id="exit-btn" class="btn-text" type="button">Exit</button>
+      <span id="progress-label" class="progress-label">Question 1 of 1</span>
+    </header>
+
+    <div class="progress-bar"><div id="progress-fill" class="progress-fill"></div></div>
+
+    <div class="quiz-body">
+      <h2 id="question-text" class="question-text"></h2>
+
+      <div class="dnd-area">
+        <div class="dnd-column items-column">
+          <h3 class="column-label">Drag these</h3>
+          <div id="items-pool" class="items-pool" aria-label="Draggable items"></div>
+        </div>
+
+        <div class="dnd-column targets-column">
+          <h3 class="column-label">Match to these</h3>
+          <div id="targets-list" class="targets-list" aria-label="Drop targets"></div>
+        </div>
+      </div>
+
+      <div id="explanation-card" class="explanation-card hidden">
+        <h3 class="explanation-title">Explanation</h3>
+        <p id="explanation-text" class="explanation-text"></p>
+      </div>
+    </div>
+
+    <footer class="quiz-footer">
+      <button id="check-btn" class="btn btn-primary btn-large" type="button">Check Answer</button>
+      <div id="nav-buttons" class="nav-buttons hidden">
+        <button id="prev-btn" class="btn btn-secondary" type="button">Previous</button>
+        <button id="next-btn" class="btn btn-primary" type="button">Next</button>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ============ RESULTS SCREEN ============ -->
+  <section id="results-screen" class="screen">
+    <div class="results-content fade-in">
+      <h1 class="results-title">Completed!</h1>
+
+      <div class="results-stats">
+        <div class="result-stat correct-stat">
+          <span id="correct-count" class="result-number">0</span>
+          <span class="result-label">Correct</span>
+        </div>
+        <div class="result-stat incorrect-stat">
+          <span id="incorrect-count" class="result-number">0</span>
+          <span class="result-label">Incorrect</span>
+        </div>
+      </div>
+
+      <div class="percentage-display">
+        <span id="percentage-number">0%</span>
+        <span class="percentage-caption">Score</span>
+      </div>
+
+      <button id="practice-again-btn" class="btn btn-primary btn-large" type="button">Practice Again</button>
+    </div>
+  </section>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
